@@ -34,7 +34,7 @@ x = np.array([10, 20, 30, 40])
 w, b = 5, 20
 y_pred = w * x + b
 print(y_pred)       # [70 120 170 220]
-print(np.mean(y_pred))  # 190.0
+print(np.mean(y_pred))  # 145.0
 ```
 The same parameters are applied elementwise to a batch. They are manually chosen, not trained.
 

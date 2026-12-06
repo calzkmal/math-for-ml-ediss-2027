@@ -1,0 +1,55 @@
+% Shared preamble for all lessons — Bismillah 2027 Math for ML
+% Each lesson: \documentclass{article} then \input{../latex/preamble}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+
+\definecolor{accent}{HTML}{2B4C7E}
+\definecolor{mlgreen}{HTML}{1E7B4F}
+\definecolor{warn}{HTML}{B5532B}
+\definecolor{codebg}{HTML}{F5F6F8}
+
+% --- Boxes -------------------------------------------------------------
+\newtcolorbox{intuition}{colback=accent!5,colframe=accent,title=Intuition,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{definition}[1][]{colback=white,colframe=accent!70,title=Definition\ifx&#1&\else: #1\fi,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{example}{colback=codebg,colframe=black!30,title=Worked example,coltitle=black,fonttitle=\bfseries,boxrule=0.4pt,arc=2pt}
+\newtcolorbox{mlconnection}{colback=mlgreen!5,colframe=mlgreen,title=ML connection,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{caution}{colback=warn!5,colframe=warn,title=Watch out,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{practice}{colback=white,colframe=black,title=Practice --- attempt before asking for solutions,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt}
+
+% --- Code ----------------------------------------------------------------
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  keywordstyle=\color{accent}\bfseries,
+  commentstyle=\color{black!55}\itshape,
+  stringstyle=\color{mlgreen},
+  frame=single, rulecolor=\color{black!20},
+  columns=fullflexible, keepspaces=true,
+  showstringspaces=false, breaklines=true,
+  xleftmargin=4pt, xrightmargin=4pt
+}
+
+% --- Notation ------------------------------------------------------------
+\newcommand{\yhat}{\hat{y}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\shape}[1]{\texttt{(#1)}}
+
+% --- Lesson header -------------------------------------------------------
+% \lessonheader{Number}{Title}{Week}{Time}{Status}
+\newcommand{\lessonheader}[5]{%
+  \begin{center}
+    {\small\color{black!60} Bismillah 2027 --- Math for ML \quad$\cdot$\quad Week #3}\\[4pt]
+    {\LARGE\bfseries\color{accent} Lesson #1 --- #2}\\[6pt]
+    {\small Time: #4 \quad$\cdot$\quad Status: #5}
+  \end{center}
+  \vspace{2pt}\hrule\vspace{10pt}
+}

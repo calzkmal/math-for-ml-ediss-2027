@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\input{../latex/preamble}
+
+\begin{document}
+\lessonheader{01}{Mathematical Foundations for ML}{1}{60--75 min}{Introduced, not assessed}
+
+\section*{Objectives}
+By the end of this lesson you should be able to:
+\begin{itemize}[nosep]
+  \item distinguish \textbf{inputs}, \textbf{targets}, \textbf{parameters} and \textbf{predictions};
+  \item evaluate a function at a given input;
+  \item interpret slope and intercept;
+  \item work with exponents, logarithms and summation notation;
+  \item connect each of these to where it appears in machine learning.
+\end{itemize}
+
+% =====================================================================
+\section{A model is a function}
+
+\begin{intuition}
+A function is a machine: you put something in, a fixed rule is applied, and something comes out.
+A machine-learning model is exactly this kind of machine. The \emph{rule} contains a few numbers
+that can be adjusted; training is the process of adjusting them.
+\end{intuition}
+
+\begin{definition}[Function]
+A function $f$ maps each input $x$ to exactly one output $f(x)$. Example:
+\[
+  f(x) = 5x + 20, \qquad f(10) = 5(10) + 20 = 70.
+\]
+\end{definition}
+
+The simplest ML model, a one-feature linear model, is
+\[
+  \boxed{\;\yhat = w x + b\;}
+\]
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Name & Meaning \\
+\midrule
+$x$       & input feature        & the data we feed in (e.g.\ house size) \\
+$w$       & weight (parameter)   & how strongly $x$ affects the output \\
+$b$       & bias / intercept (parameter) & output when $x = 0$ \\
+$\yhat$   & prediction           & what the model outputs \\
+$y$       & target               & the true value we wanted \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A \textbf{parameterized model} is often written $\yhat = f(x;\theta)$, where $\theta$ collects all
+parameters (here $\theta = (w, b)$). The semicolon separates what you \emph{feed in} ($x$) from what
+the model \emph{owns} ($\theta$).
+
+A \textbf{hyperparameter} (e.g.\ the learning rate) is chosen by you \emph{outside} the model; it is
+not learned from data.
+
+\begin{example}
+With $w = 5$, $b = 20$ and $x = 10$:
+\[
+  \yhat = 5 \cdot 10 + 20 = 70.
+\]
+If the true target is $y = 75$, the model is off by $y - \yhat = 5$.
+\end{example}
+
+% =====================================================================
+\section{Slope and intercept}
+
+For $f(x) = 2x + 1$:
+\begin{itemize}[nosep]
+  \item \textbf{slope} $= 2$: every time $x$ increases by $1$, the output increases by $2$;
+  \item \textbf{intercept} $= 1$: the output when $x = 0$, i.e.\ $f(0) = 1$.
+\end{itemize}
+
+In general, if $x$ increases by $\Delta x$, the output of $f(x) = mx + c$ changes by
+\[
+  \Delta f = m \,\Delta x .
+\]
+
+\begin{mlconnection}
+In $\yhat = wx + b$, the \textbf{weight $w$ plays the role of slope} and the \textbf{bias $b$ plays the
+role of intercept}. ``Learning'' a linear model means finding the slope and intercept that make the
+predictions closest to the targets.
+\end{mlconnection}
+
+% =====================================================================
+\section{Exponents and loss}
+
+\begin{definition}[Exponent]
+$a^n$ means $a$ multiplied by itself $n$ times: \quad $2^3 = 2 \times 2 \times 2 = 8$.
+\end{definition}
+
+The \textbf{squared error} of one prediction is $(y - \yhat)^2$. Squaring
+\begin{enumerate}[nosep]
+  \item makes every error non-negative (over- and under-predictions don't cancel), and
+  \item gives large errors disproportionately more weight.
+\end{enumerate}
+
+Averaging the squared errors over $n$ examples gives the \textbf{mean squared error}:
+\[
+  \mathrm{MSE} = \frac{1}{n}\sum_{i=1}^{n} \bigl(y_i - \yhat_i\bigr)^2 .
+\]
+
+% =====================================================================
+\section{Logarithms}
+
+\begin{intuition}
+A logarithm answers the question: \emph{``which exponent do I need?''}
+\end{intuition}
+
+\begin{definition}[Logarithm]
+\[
+  \log_a(c) = n \quad\Longleftrightarrow\quad a^n = c .
+\]
+Example: $2^3 = 8$, therefore $\log_2(8) = 3$.
+\end{definition}
+
+\begin{mlconnection}
+Logs appear in \textbf{log loss / cross-entropy}, \textbf{likelihood}, and probability in general.
+They turn products of many small probabilities into sums, which are easier to optimize.
+\end{mlconnection}
+
+% =====================================================================
+\section{Summation}
+
+\begin{definition}[Sigma notation]
+\[
+  \sum_{i=1}^{n} x_i = x_1 + x_2 + \dots + x_n
+\]
+$i$ is the index, $1$ is where it starts, $n$ is where it stops.
+\end{definition}
+
+\begin{example}
+For $x = [2, 4, 6, 8]$ (so $n = 4$):
+\[
+  \sum_{i=1}^{4} x_i = 2 + 4 + 6 + 8 = 20,
+  \qquad
+  \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i = \frac{20}{4} = 5.
+\]
+\end{example}
+
+% =====================================================================
+\section{Python / NumPy}
+
+\begin{lstlisting}
+import numpy as np
+
+x = np.array([10, 20, 30, 40])   # shape (4,)  -> 4 inputs
+w, b = 5, 20                     # scalars     -> shape ()
+
+y_pred = w * x + b               # shape (4,)  -> one prediction per input
+print(y_pred)                    # [ 70 120 170 220]
+print(np.mean(y_pred))           # 145.0
+\end{lstlisting}
+
+\textbf{Shapes.} \texttt{x} has shape \shape{4,}. Multiplying by the scalar \texttt{w} and adding the
+scalar \texttt{b} is applied \emph{elementwise} (broadcasting), so \texttt{y\_pred} also has shape
+\shape{4,}: the same parameters are applied to every example in the batch.
+
+\begin{caution}
+Here $w$ and $b$ are chosen by hand, not trained. Training (finding good $w, b$ from data) comes in
+Weeks 4--5 with derivatives and gradient descent.
+\end{caution}
+
+Runnable version: \texttt{projects/numpy-exercises/lesson-01-prediction.py}.
+
+% =====================================================================
+\section{Practice}
+
+\begin{practice}
+\begin{enumerate}
+  \item For $f(x) = 3x + 5$, calculate $f(4)$.
+  \item In $\yhat = wx + b$, identify the input and the parameters.
+  \item Explain why $\log_2(8) = 3$.
+  \item Calculate the sum of $[2, 5, 7]$.
+  \item Why does MSE square the errors?
+  \item Explain slope and intercept in your own words.
+  \item Implement $f(x) = 4x + 50$ on $[2, 4, 6, 8, 10]$ with NumPy and calculate the mean.
+\end{enumerate}
+\end{practice}
+
+\section*{Reflection (from memory)}
+\begin{itemize}[nosep]
+  \item What is a function?
+  \item What is the difference between an input and a parameter?
+  \item What does a weight do?
+  \item What does sigma notation mean?
+  \item Where do exponents and logarithms appear in ML?
+\end{itemize}
+
+\section*{Completion criteria}
+Practice attempted, at least three concepts explained in your own words, NumPy exercise complete,
+and feedback received. \textbf{Reading alone is not mastery.}
+
+\section*{References}
+\begin{itemize}[nosep]
+  \item Khan Academy --- Algebra, functions, logarithms: \url{https://www.khanacademy.org/math}
+  \item Deisenroth et al., \emph{Mathematics for Machine Learning}: \url{https://mml-book.github.io/}
+\end{itemize}
+
+\end{document}

@@ -26,7 +26,8 @@ CLAUDE.md                  Tutor contract: teaching order, prompt modes, assessm
 README.md                  This file: overview, goals, progress tracker
 curriculum/
   roadmap.md               10-week plan: modules, topics, practical outcomes
-  week-NN/                 Lessons + weekly assessment per week
+  latex/preamble.tex       Shared LaTeX style for all lessons
+  week-NN/                 Per week: lesson-NN-*.tex (+ compiled .pdf, .md mirror), assessment.md
 learner/                   The learner record (source of truth)
   profile.md               Background, time budget, learning style
   knowledge-map.md         Status per concept (Not started → Proficient)
@@ -39,7 +40,7 @@ assessments/
 projects/
   numpy-exercises/         Per-lesson NumPy code (e.g. lesson-01-prediction.py)
   README.md                Lesson tasks + capstone description
-templates/                 Lesson, recap and checkpoint templates
+templates/                 Lesson (.md + .tex), recap and checkpoint templates
 resources/                 Glossary + reference links (3B1B, MML book, Khan, StatQuest)
 dashboard/                 Optional read-only Streamlit app
 ```
@@ -86,8 +87,9 @@ Append one line per passed checkpoint (newest last). Never invent dates or score
 
 1. Open this folder and launch Claude Code from its root.
 2. Ask: `Read CLAUDE.md and resume my learning session.` (or `/start`)
-3. Run the Lesson 01 exercise: `python projects/numpy-exercises/lesson-01-prediction.py`
-4. Optional dashboard:
+3. Read lessons in VS Code: open `curriculum/week-NN/lesson-NN-*.pdf`, or open the `.tex` and press save. LaTeX Workshop builds with `tectonic` (configured in `.vscode/settings.json`) and previews in a tab. Manual build: `cd curriculum/week-01 && tectonic lesson-01-foundations.tex`
+4. Run the Lesson 01 exercise: `python projects/numpy-exercises/lesson-01-prediction.py`
+5. Optional dashboard:
    `python -m venv .venv && source .venv/bin/activate && pip install -r dashboard/requirements.txt && streamlit run dashboard/app.py`
 
 Markdown is the source of truth; dashboard JSON is a projection. Hosted app, auth, database and LLM API integration are out of scope for V1. Keep the GitHub repository private.

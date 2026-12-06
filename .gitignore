@@ -6,3 +6,12 @@ __pycache__/
 .env
 .env.*
 .pytest_cache/
+
+# LaTeX build artifacts (PDFs are kept)
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
