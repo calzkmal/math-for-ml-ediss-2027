@@ -1,0 +1,54 @@
+{
+  "project": "Bismillah 2027 — AI/ML Learning OS",
+  "repository": "bismillah-2027-aiml-ediss",
+  "last_updated": "2026-12-06",
+  "learner": {
+    "background": "Basic",
+    "weekly_hours": "5–7",
+    "style": "Balanced",
+    "goal": "Practical ML",
+    "agent": "Claude Code"
+  },
+  "current": {
+    "phase": "Week 1 — Mathematical Foundations",
+    "lesson": "Lesson 01 — Mathematical Foundations for ML",
+    "status": "Introduced",
+    "assessment_status": "Not assessed"
+  },
+  "overall_progress_percent": 0,
+  "modules": [
+    {
+      "name": "Foundations",
+      "weeks": "1",
+      "status": "In progress"
+    },
+    {
+      "name": "Linear algebra",
+      "weeks": "2–3",
+      "status": "Not started"
+    },
+    {
+      "name": "Calculus and optimization",
+      "weeks": "4–5",
+      "status": "Not started"
+    },
+    {
+      "name": "Probability and statistics",
+      "weeks": "6–7",
+      "status": "Not started"
+    },
+    {
+      "name": "Discrete math",
+      "weeks": "8",
+      "status": "Not started"
+    },
+    {
+      "name": "NumPy capstone",
+      "weeks": "9–10",
+      "status": "Not started"
+    }
+  ],
+  "mastery": [],
+  "recent_assessments": [],
+  "notes": "Progress remains 0% until learner evidence is recorded."
+}
